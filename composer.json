@@ -1,5 +1,10 @@
 {
     "name": "spectrum-monitor/php-app",
     "type": "project",
-    "require": {}
+    "require": {},
+    "config": {
+        "platform": {
+            "php": "8.2"
+        }
+    }
 }
