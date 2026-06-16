@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spectrum Monitor | RF Interference Detection System</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Courier New', monospace;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #00ff9d;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 15px 25px;
+            background: rgba(0, 255, 157, 0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 255, 157, 0.3);
+            flex-wrap: wrap;
+        }
+
+        h1 {
+            color: #00ff9d;
+            text-shadow: 0 0 10px rgba(0, 255, 157, 0.5);
+            font-size: 1.8rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            background: rgba(0, 255, 157, 0.2);
+            border: 1px solid #00ff9d;
+        }
+
+        .gps-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            background: rgba(255, 193, 7, 0.2);
+            border: 1px solid #ffc107;
+            color: #ffc107;
+            margin-left: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: rgba(10, 14, 39, 0.8);
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid rgba(0, 255, 157, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #00ff9d;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            padding-left: 12px;
+            border-left: 3px solid #00ff9d;
+        }
+
+        .kpi-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .threat-critical { color: #ff4444; }
+        .threat-high { color: #ff8800; }
+        .threat-medium { color: #ffcc00; }
+        .threat-low { color: #00ff9d; }
+
+        .alert-banner {
+            background: rgba(255, 68, 68, 0.2);
+            border: 2px solid #ff4444;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: none;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 68, 68, 0); }
+        }
+
+        canvas {
+            max-height: 300px;
+            width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        th, td {
+            padding: 12px 8px;
+            text-align: left;
+            border-bottom: 1px solid rgba(0, 255, 157, 0.2);
+        }
+
+        th {
+            color: #00ff9d;
+        }
+
+        .signal-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .signal-wifi { background: #2196f3; color: white; }
+        .signal-ble { background: #9c27b0; color: white; }
+        .signal-nrf { background: #ff9800; color: white; }
+        .signal-interference { background: #f44336; color: white; }
+
+        .btn {
+            background: linear-gradient(135deg, #00ff9d, #00cc7d);
+            color: #0a0e27;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: scale(0.98);
+        }
+
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            visibility: hidden;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(0, 255, 157, 0.3);
+            border-top-color: #00ff9d;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .kpi-value { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📡 SPECTRUM MONITOR | RF Command Center</h1>
+        <div>
+            <span class="status-badge" id="connectionStatus">● LIVE</span>
+            <span class="gps-badge" id="gpsStatus">📍 GPS: --</span>
+        </div>
+    </div>
+
+    <div id="alertBanner" class="alert-banner">
+        <strong>⚠️ INTERFERENCE DETECTED!</strong>
+        <span id="alertMessage"></span>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <div class="card-title">📊 INTERFERENCE ALERTS</div>
+            <div class="kpi-value" id="interferenceCount">0</div>
+            <div>Last 24 hours</div>
+        </div>
+        <div class="card">
+            <div class="card-title">📶 AVG SIGNAL STRENGTH</div>
+            <div class="kpi-value" id="avgSignal">-- dBm</div>
+        </div>
+        <div class="card">
+            <div class="card-title">🎯 RF DENSITY</div>
+            <div class="kpi-value" id="rfDensity">--</div>
+        </div>
+        <div class="card">
+            <div class="card-title">🚨 CURRENT THREAT LEVEL</div>
+            <div class="kpi-value" id="threatLevel">LOW</div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <div class="card-title">📈 SIGNAL STRENGTH TREND</div>
+            <canvas id="signalChart"></canvas>
+        </div>
+        <div class="card">
+            <div class="card-title">📡 DEVICE BREAKDOWN</div>
+            <canvas id="devicesChart"></canvas>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <div class="card-title">📍 LAST KNOWN LOCATION</div>
+            <div id="locationPanel">
+                <div>Latitude: <strong id="lastLat">--</strong></div>
+                <div>Longitude: <strong id="lastLng">--</strong></div>
+                <div>Altitude: <strong id="lastAlt">--</strong> m</div>
+                <div>Speed: <strong id="lastSpeed">--</strong> km/h</div>
+                <div>Satellites: <strong id="lastSats">--</strong></div>
+                <div>Last Update: <strong id="lastUpdate">--</strong></div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-title">🎛️ NRF24L01 SPECTRUM</div>
+            <div id="nrfPanel">
+                <div>NRF Devices: <strong id="nrfDevices">0</strong></div>
+                <div>Max Signal: <strong id="nrfMaxSignal">--</strong> dBm</div>
+                <div>Max Channel: <strong id="nrfMaxChannel">--</strong> MHz</div>
+                <div>Noise Floor: <strong id="nrfNoiseFloor">--</strong> dBm</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">📋 RECENT READINGS</div>
+        <div style="overflow-x: auto; max-height: 400px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Signal (dBm)</th>
+                        <th>WiFi</th>
+                        <th>BLE</th>
+                        <th>NRF</th>
+                        <th>Threat</th>
+                        <th>Type</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr><td colspan="7">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="loading" class="loading">
+    <div class="spinner"></div>
+</div>
+
+<script>
+    const API_URL = 'api_spectrum.php';
+    let signalChart = null;
+    let devicesChart = null;
+
+    function showLoading(show) {
+        document.getElementById('loading').style.visibility = show ? 'visible' : 'hidden';
+    }
+
+    async function fetchStats() {
+        try {
+            const res = await fetch(`${API_URL}?action=get_stats&hours=24`);
+            const data = await res.json();
+            if (data.status === 'success' && data.data) {
+                document.getElementById('interferenceCount').innerHTML = data.data.interference_count || 0;
+                document.getElementById('avgSignal').innerHTML = (data.data.avg_signal || '--') + ' dBm';
+                
+                const threatEl = document.getElementById('threatLevel');
+                let level = 'LOW';
+                if (data.data.has_critical) level = 'CRITICAL';
+                else if (data.data.has_high) level = 'HIGH';
+                threatEl.innerHTML = level;
+                threatEl.className = `kpi-value threat-${level.toLowerCase()}`;
+            }
+        } catch(e) { console.error(e); }
+    }
+
+    async function fetchReadings() {
+        try {
+            const res = await fetch(`${API_URL}?action=get_recent&limit=50`);
+            const data = await res.json();
+            if (data.status === 'success') {
+                updateTable(data.data);
+                updateChart(data.data);
+                updateDeviceChart(data.data);
+                updateLocationInfo(data.data);
+                updateNRFInfo(data.data);
+                
+                // Check for recent alerts
+                const recent = data.data.slice(0, 5);
+                const hasThreat = recent.some(r => r.threat_level === 'HIGH' || r.threat_level === 'CRITICAL');
+                if (hasThreat) {
+                    document.getElementById('alertBanner').style.display = 'block';
+                    document.getElementById('alertMessage').innerHTML = 'High interference detected in the spectrum!';
+                } else {
+                    document.getElementById('alertBanner').style.display = 'none';
+                }
+            }
+        } catch(e) { console.error(e); }
+    }
+
+    function updateTable(readings) {
+        const tbody = document.getElementById('tableBody');
+        if (!readings || readings.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="7">No readings available</td></tr>';
+            return;
+        }
+        
+        let html = '';
+        readings.slice(0, 20).forEach(r => {
+            const threatClass = r.threat_level === 'CRITICAL' ? 'threat-critical' :
+                              (r.threat_level === 'HIGH' ? 'threat-high' :
+                              (r.threat_level === 'MEDIUM' ? 'threat-medium' : ''));
+            
+            let signalClass = 'signal-unknown';
+            if (r.signal_type === 'wifi') signalClass = 'signal-wifi';
+            else if (r.signal_type === 'ble') signalClass = 'signal-ble';
+            else if (r.signal_type === 'nrf') signalClass = 'signal-nrf';
+            else if (r.is_interference) signalClass = 'signal-interference';
+            
+            html += `<tr>
+                        <td>${moment(r.reading_time).format('HH:mm:ss')}</td>
+                        <td class="${threatClass}">${r.signal_strength_dbm || '--'}</td>
+                        <td>${r.wifi_devices || 0}</td>
+                        <td>${r.ble_devices || 0}</td>
+                        <td>${r.nrf_devices_detected || 0}</td>
+                        <td class="${threatClass}">${r.threat_level || 'LOW'}</td>
+                        <td><span class="signal-badge ${signalClass}">${r.signal_type || 'unknown'}</span></td>
+                    </tr>`;
+        });
+        tbody.innerHTML = html;
+    }
+
+    function updateChart(readings) {
+        if (!readings || readings.length === 0) return;
+        
+        const reversed = [...readings].reverse();
+        const labels = reversed.map(r => moment(r.reading_time).format('HH:mm'));
+        const signals = reversed.map(r => r.signal_strength_dbm || -100);
+        
+        if (signalChart) signalChart.destroy();
+        const ctx = document.getElementById('signalChart').getContext('2d');
+        signalChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Signal Strength (dBm)',
+                    data: signals,
+                    borderColor: '#00ff9d',
+                    backgroundColor: 'rgba(0, 255, 157, 0.1)',
+                    fill: true,
+                    tension: 0.3,
+                    pointRadius: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    y: { 
+                        grid: { color: 'rgba(0, 255, 157, 0.1)' },
+                        title: { display: true, text: 'dBm', color: '#00ff9d' }
+                    },
+                    x: { grid: { color: 'rgba(0, 255, 157, 0.1)' } }
+                }
+            }
+        });
+    }
+
+    function updateDeviceChart(readings) {
+        if (!readings || readings.length === 0) return;
+        
+        const latest = readings[0];
+        if (devicesChart) devicesChart.destroy();
+        
+        const ctx = document.getElementById('devicesChart').getContext('2d');
+        devicesChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['WiFi', 'BLE', 'NRF24L01'],
+                datasets: [{
+                    label: 'Devices Detected',
+                    data: [latest.wifi_devices || 0, latest.ble_devices || 0, latest.nrf_devices_detected || 0],
+                    backgroundColor: ['#2196f3', '#9c27b0', '#ff9800'],
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    y: { beginAtZero: true, grid: { color: 'rgba(0, 255, 157, 0.1)' } }
+                }
+            }
+        });
+    }
+
+    function updateLocationInfo(readings) {
+        if (!readings || readings.length === 0) return;
+        
+        const latest = readings.find(r => r.latitude && r.latitude != 0) || readings[0];
+        
+        if (latest.latitude && latest.latitude != 0) {
+            document.getElementById('lastLat').innerHTML = latest.latitude.toFixed(6);
+            document.getElementById('lastLng').innerHTML = latest.longitude.toFixed(6);
+            document.getElementById('lastAlt').innerHTML = latest.altitude_meters ? latest.altitude_meters.toFixed(1) : '--';
+            document.getElementById('lastSpeed').innerHTML = latest.speed_kmh ? latest.speed_kmh.toFixed(1) : '--';
+            document.getElementById('lastSats').innerHTML = latest.satellites || '--';
+            document.getElementById('gpsStatus').innerHTML = '📍 GPS: FIXED';
+            document.getElementById('gpsStatus').style.borderColor = '#00ff9d';
+            document.getElementById('gpsStatus').style.color = '#00ff9d';
+        } else {
+            document.getElementById('gpsStatus').innerHTML = '📍 GPS: WAITING';
+            document.getElementById('gpsStatus').style.borderColor = '#ff8800';
+            document.getElementById('gpsStatus').style.color = '#ff8800';
+        }
+        
+        document.getElementById('lastUpdate').innerHTML = moment(latest.reading_time).fromNow();
+        document.getElementById('rfDensity').innerHTML = latest.rf_density || '--';
+    }
+
+    function updateNRFInfo(readings) {
+        if (!readings || readings.length === 0) return;
+        
+        const latest = readings[0];
+        document.getElementById('nrfDevices').innerHTML = latest.nrf_devices_detected || 0;
+        document.getElementById('nrfMaxSignal').innerHTML = latest.nrf_max_signal_dbm || '--';
+        document.getElementById('nrfMaxChannel').innerHTML = latest.nrf_max_channel_mhz || '--';
+        document.getElementById('nrfNoiseFloor').innerHTML = latest.nrf_avg_noise_dbm || '--';
+    }
+
+    async function fetchAlerts() {
+        try {
+            const res = await fetch(`${API_URL}?action=get_alerts`);
+            const data = await res.json();
+            if (data.status === 'success' && data.count > 0) {
+                document.getElementById('alertBanner').style.display = 'block';
+                document.getElementById('alertMessage').innerHTML = `${data.count} active interference events in last 5 minutes!`;
+            }
+        } catch(e) { console.error(e); }
+    }
+
+    async function refreshAll() {
+        await fetchStats();
+        await fetchReadings();
+        await fetchAlerts();
+    }
+
+    // Refresh every 10 seconds
+    setInterval(refreshAll, 10000);
+    refreshAll();
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+[2026-06-07 15:10:56] Action: post_spectrum
+[2026-06-07 15:10:56] Request Method: POST
+[2026-06-07 15:10:56] Received data: {"device_id":"ESP32_01","frequency_mhz":2400,"signal_strength_dbm":-32,"snr_db":-82,"bandwidth_khz":20,"frequency_occupancy":188,"signal_type":"RF JAMMING","is_interference":true,"latitude":0,"longitude":0,"satellites":0,"gps_fixed":false,"wifi_devices":16,"ble_devices":3,"nrf_devices_detected":0,"interference_score":188,"threat_level":"HIGH","threat_score":75,"busiest_channel":1,"strongest_ssid":"IKONEGITE","strongest_mac":"BA:88:54:DE:6A:04","rf_density":"HIGH","estimated_distance":1.590838,"temperature":29.9,"humidity":54,"nrf_max_signal_dbm":-100,"nrf_max_channel_mhz":2400,"nrf_avg_noise_dbm":0,"nrf_operating_channel":50}
+[2026-06-07 15:10:59] Action: get_stats
+[2026-06-07 15:10:59] Request Method: GET
+[2026-06-07 15:10:59] Action: get_recent
+[2026-06-07 15:10:59] Request Method: GET
+[2026-06-07 15:10:59] Action: get_active_events
+[2026-06-07 15:10:59] Request Method: GET
+[2026-06-07 15:10:59] Action: get_recent
+[2026-06-07 15:10:59] Request Method: GET
+[2026-06-07 15:11:02] Action: get_stats
+[2026-06-07 15:11:02] Request Method: GET
+[2026-06-07 15:11:02] Action: get_recent
+[2026-06-07 15:11:02] Request Method: GET
+[2026-06-07 15:11:02] Action: get_active_events
+[2026-06-07 15:11:02] Request Method: GET
+[2026-06-07 15:11:02] Action: get_recent
+[2026-06-07 15:11:02] Request Method: GET
+[2026-06-07 15:11:03] Action: post_spectrum
+[2026-06-07 15:11:03] Request Method: POST
+[2026-06-07 15:11:03] Received data: {"device_id":"ESP32_01","frequency_mhz":2400,"signal_strength_dbm":-33,"snr_db":-83,"bandwidth_khz":20,"frequency_occupancy":204,"signal_type":"RF JAMMING","is_interference":true,"latitude":0,"longitude":0,"satellites":0,"gps_fixed":false,"wifi_devices":18,"ble_devices":3,"nrf_devices_detected":0,"interference_score":204,"threat_level":"HIGH","threat_score":75,"busiest_channel":1,"strongest_ssid":"IKONEGITE","strongest_mac":"BA:88:54:DE:6A:04","rf_density":"HIGH","estimated_distance":1.987047,"temperature":29.6,"humidity":54,"nrf_max_signal_dbm":-100,"nrf_max_channel_mhz":2400,"nrf_avg_noise_dbm":0,"nrf_operating_channel":50}
+[2026-06-07 15:11:04] Action: get_stats
+[2026-06-07 15:11:04] Request Method: GET
+[2026-06-07 15:11:04] Action: get_recent
+[2026-06-07 15:11:04] Request Method: GET
+[2026-06-07 15:11:04] Action: get_active_events
+[2026-06-07 15:11:04] Request Method: GET
+[2026-06-07 15:11:04] Action: get_recent
+[2026-06-07 15:11:04] Request Method: GET
+[2026-06-07 15:11:08] Action: post_spectrum
+[2026-06-07 15:11:08] Request Method: POST
+[2026-06-07 15:11:08] Received data: {"device_id":"ESP32_01","frequency_mhz":2400,"signal_strength_dbm":-33,"snr_db":-83,"bandwidth_khz":20,"frequency_occupancy":204,"signal_type":"RF JAMMING","is_interference":true,"latitude":0,"longitude":0,"satellites":0,"gps_fixed":false,"wifi_devices":18,"ble_devices":3,"nrf_devices_detected":0,"interference_score":204,"threat_level":"HIGH","threat_score":75,"busiest_channel":1,"strongest_ssid":"IKONEGITE","strongest_mac":"BA:88:54:DE:6A:04","rf_density":"HIGH","estimated_distance":1.987047,"temperature":29.5,"humidity":54,"nrf_max_signal_dbm":-100,"nrf_max_channel_mhz":2400,"nrf_avg_noise_dbm":0,"nrf_operating_channel":50}
+[2026-06-07 15:11:12] Action: get_stats
+[2026-06-07 15:11:12] Request Method: GET
+[2026-06-07 15:11:12] Action: get_recent
+[2026-06-07 15:11:12] Request Method: GET
+[2026-06-07 15:11:12] Action: get_active_events
+[2026-06-07 15:11:12] Request Method: GET
+[2026-06-07 15:11:12] Action: get_recent
+[2026-06-07 15:11:12] Request Method: GET
+[2026-06-07 15:11:13] Action: post_spectrum
+[2026-06-07 15:11:13] Request Method: POST
+[2026-06-07 15:11:13] Received data: {"device_id":"ESP32_01","frequency_mhz":2400,"signal_strength_dbm":-33,"snr_db":-83,"bandwidth_khz":20,"frequency_occupancy":204,"signal_type":"RF JAMMING","is_interference":true,"latitude":0,"longitude":0,"satellites":0,"gps_fixed":false,"wifi_devices":18,"ble_devices":3,"nrf_devices_detected":0,"interference_score":204,"threat_level":"HIGH","threat_score":75,"busiest_channel":1,"strongest_ssid":"IKONEGITE","strongest_mac":"BA:88:54:DE:6A:04","rf_density":"HIGH","estimated_distance":1.987047,"temperature":29.3,"humidity":55,"nrf_max_signal_dbm":-100,"nrf_max_channel_mhz":2400,"nrf_avg_noise_dbm":0,"nrf_operating_channel":50}
+[2026-06-07 15:11:16] Action: get_stats
+[2026-06-07 15:11:16] Request Method: GET
+[2026-06-07 15:11:16] Action: get_recent
+[2026-06-07 15:11:16] Request Method: GET
+[2026-06-07 15:11:16] Action: get_active_events
+[2026-06-07 15:11:16] Request Method: GET
+[2026-06-07 15:11:16] Action: get_recent
+[2026-06-07 15:11:16] Request Method: GET
+[2026-06-07 15:11:17] Action: get_stats
+[2026-06-07 15:11:17] Request Method: GET
+[2026-06-07 15:11:17] Action: get_recent
+[2026-06-07 15:11:17] Request Method: GET
+[2026-06-07 15:11:17] Action: get_active_events
+[2026-06-07 15:11:17] Request Method: GET
+[2026-06-07 15:11:17] Action: get_recent
+[2026-06-07 15:11:17] Request Method: GET
+[2026-06-07 15:11:19] Action: get_stats
+[2026-06-07 15:11:19] Request Method: GET
+[2026-06-07 15:11:19] Action: get_recent
+[2026-06-07 15:11:19] Request Method: GET
+[2026-06-07 15:11:19] Action: get_active_events
+[2026-06-07 15:11:19] Request Method: GET
+[2026-06-07 15:11:19] Action: get_recent
+[2026-06-07 15:11:19] Request Method: GET
+[2026-06-07 15:11:20] Action: get_stats
+[2026-06-07 15:11:20] Request Method: GET
+[2026-06-07 15:11:20] Action: get_recent
+[2026-06-07 15:11:20] Request Method: GET
+[2026-06-07 15:11:20] Action: get_active_events
+[2026-06-07 15:11:20] Request Method: GET
+[2026-06-07 15:11:20] Action: get_recent
+[2026-06-07 15:11:20] Request Method: GET
+[2026-06-07 15:11:21] Action: get_stats
+[2026-06-07 15:11:21] Request Method: GET
+[2026-06-07 15:11:21] Action: get_recent
+[2026-06-07 15:11:21] Request Method: GET
+[2026-06-07 15:11:21] Action: get_active_events
+[2026-06-07 15:11:21] Request Method: GET
+[2026-06-07 15:11:21] Action: get_recent
+[2026-06-07 15:11:21] Request Method: GET
+[2026-06-07 15:11:22] Action: get_stats
+[2026-06-07 15:11:22] Request Method: GET
+[2026-06-07 15:11:22] Action: get_recent
+[2026-06-07 15:11:22] Request Method: GET
+[2026-06-07 15:11:22] Action: get_active_events
+[2026-06-07 15:11:22] Request Method: GET
+[2026-06-07 15:11:22] Action: get_recent
+[2026-06-07 15:11:22] Request Method: GET
+[2026-06-07 15:11:23] Action: get_stats
+[2026-06-07 15:11:23] Request Method: GET
+[2026-06-07 15:11:23] Action: get_recent
+[2026-06-07 15:11:23] Request Method: GET
+[2026-06-07 15:11:23] Action: get_active_events
+[2026-06-07 15:11:23] Request Method: GET
+[2026-06-07 15:11:23] Action: get_recent
+[2026-06-07 15:11:23] Request Method: GET
+[2026-06-07 15:11:24] Action: post_spectrum
+[2026-06-07 15:11:24] Request Method: POST
+[2026-06-07 15:11:24] Received data: {"device_id":"ESP32_01","frequency_mhz":2400,"signal_strength_dbm":-34,"snr_db":-84,"bandwidth_khz":20,"frequency_occupancy":196,"signal_type":"RF JAMMING","is_interference":true,"latitude":0,"longitude":0,"satellites":0,"gps_fixed":false,"wifi_devices":17,"ble_devices":1,"nrf_devices_detected":0,"interference_score":196,"threat_level":"HIGH","threat_score":75,"busiest_channel":1,"strongest_ssid":"IKONEGITE","strongest_mac":"BA:88:54:DE:6A:04","rf_density":"HIGH","estimated_distance":2.472549,"temperature":29.2,"humidity":55,"nrf_max_signal_dbm":-100,"nrf_max_channel_mhz":2400,"nrf_avg_noise_dbm":0,"nrf_operating_channel":50}
+[2026-06-07 15:11:24] Action: get_stats
+[2026-06-07 15:11:24] Request Method: GET
+[2026-06-07 15:11:24] Action: get_recent
+[2026-06-07 15:11:24] Request Method: GET
+[2026-06-07 15:11:24] Action: get_active_events
+[2026-06-07 15:11:24] Request Method: GET
+[2026-06-07 15:11:24] Action: get_recent
+[2026-06-07 15:11:24] Request Method: GET
+[2026-06-07 15:11:25] Action: get_stats
+[2026-06-07 15:11:25] Request Method: GET
+[2026-06-07 15:11:25] Action: get_recent
+[2026-06-07 15:11:25] Request Method: GET
+[2026-06-07 15:11:25] Action: get_active_events
+[2026-06-07 15:11:25] Request Method: GET
+[2026-06-07 15:11:25] Action: get_recent
+[2026-06-07 15:11:25] Request Method: GET
+[2026-06-07 15:11:29] Action: post_spectrum
+[2026-06-07 15:11:29] Request Method: POST
+[2026-06-07 15:11:29] Received data: {"device_id":"ESP32_01","frequency_mhz":2400,"signal_strength_dbm":-34,"snr_db":-84,"bandwidth_khz":20,"frequency_occupancy":196,"signal_type":"RF JAMMING","is_interference":true,"latitude":0,"longitude":0,"satellites":0,"gps_fixed":false,"wifi_devices":17,"ble_devices":1,"nrf_devices_detected":0,"interference_score":196,"threat_level":"HIGH","threat_score":75,"busiest_channel":1,"strongest_ssid":"IKONEGITE","strongest_mac":"BA:88:54:DE:6A:04","rf_density":"HIGH","estimated_distance":2.472549,"temperature":29.2,"humidity":55,"nrf_max_signal_dbm":-100,"nrf_max_channel_mhz":2400,"nrf_avg_noise_dbm":0,"nrf_operating_channel":50}

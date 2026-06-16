@@ -1,0 +1,1 @@
+["frequency_mhz", "signal_strength_dbm", "snr_db", "bandwidth_khz", "frequency_occupancy", "wifi_devices", "ble_devices", "nrf_devices", "interference_score", "rf_density_score"]
